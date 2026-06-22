@@ -1,0 +1,276 @@
+@font-face {
+  font-family: 'FIFA26';
+  src: url('../fonts/fifa-26.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'FWC2026';
+  src: url('../fonts/FWC2026-NormalRegular.77c3c249.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #eef1ea;
+  --bg-2: #e4e9dc;
+  --surface: #ffffff;
+  --green-dark: #2b5016;
+  --green-deep: #162d08;
+  --green-btn: #2d5318;
+  --green-btn-hover: #3a6a22;
+  --accent: #42a84f;
+  --text: #1c1c1c;
+  --text-muted: #4e5c44;
+  --border: #cfd9c2;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --radius: 16px;
+  --header-h: 68px;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: none;
+  outline: none;
+  color: inherit;
+  background: none;
+}
+
+input,
+select {
+  font-family: inherit;
+  outline: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ───────────── ANIMATIONS ───────────── */
+/* Solo opacity en el root: no rompe position:fixed/sticky de fondos y header */
+@keyframes screen-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes pop-in {
+  0% { opacity: 0; transform: scale(0.92); }
+  60% { transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-up {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ───────────── SCREEN / PAGE SHELL ───────────── */
+.screen {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  animation: screen-fade 0.4s ease both;
+}
+
+.page {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 32px 64px;
+}
+
+.container-narrow {
+  max-width: 620px;
+}
+
+@media (max-width: 560px) {
+  .container {
+    padding: 26px 16px 48px;
+  }
+}
+
+/* ───────────── BRAND LOGO (FIFA26 via SVG) ───────────── */
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.brand-svg {
+  display: block;
+}
+
+.brand-text {
+  font-family: 'FIFA26', sans-serif;
+  font-size: 190px;
+}
+
+.brand-complejo {
+  font-family: 'FWC2026', sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* Fluid: fills the width of its container (always fits) */
+.brand-fluid {
+  width: 100%;
+  align-items: stretch;
+}
+.brand-fluid .brand-svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Header: fixed height, width auto */
+.brand-header .brand-svg {
+  height: 30px;
+  width: auto;
+}
+
+/* ───────────── SHARED BUTTONS ───────────── */
+.btn-primary {
+  background: var(--green-btn);
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 15px 22px;
+  border-radius: 14px;
+  transition: background 0.18s ease, transform 0.1s ease;
+}
+.btn-primary:hover {
+  background: var(--green-btn-hover);
+}
+.btn-primary:active {
+  transform: translateY(1px);
+}
+.btn-primary:disabled {
+  background: var(--border);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--green-dark);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 14px 22px;
+  border-radius: 14px;
+  border: 1.5px solid var(--border);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.btn-outline:hover {
+  border-color: var(--green-dark);
+  background: rgba(43, 80, 22, 0.05);
+}
+
+/* ───────────── STEP HEADING ───────────── */
+.step-tag {
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.step-title {
+  font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: normal;
+  color: var(--text);
+  line-height: 1.05;
+}
+
+.step-tag {
+  animation: fade-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.step-title {
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+/* ───────────── ACCESIBILIDAD ───────────── */
+/* Oculto visualmente pero legible por lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visible para navegación por teclado */
+:focus-visible {
+  outline: 3px solid var(--green-btn);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ───────────── REDUCED MOTION ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

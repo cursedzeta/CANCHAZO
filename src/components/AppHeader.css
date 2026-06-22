@@ -1,0 +1,144 @@
+/* Skip link: visible solo al recibir foco (teclado / Narrator) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  background: var(--green-btn);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 0 0 12px 12px;
+  font-size: 15px;
+  font-weight: 600;
+  z-index: 9999;
+  text-decoration: none;
+  transition: top 0.15s ease;
+}
+.skip-link:focus {
+  top: 0;
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+
+.app-header {
+  background: var(--green-deep);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex-shrink: 0;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.app-header-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  height: var(--header-h);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.hdr-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+.hdr-back:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.hdr-back svg {
+  width: 22px;
+  height: 22px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hdr-brand {
+  display: flex;
+  align-items: center;
+  padding: 4px 0;
+}
+.hdr-brand:disabled {
+  cursor: default;
+}
+
+/* NAV */
+.app-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* USER */
+.hdr-user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hdr-user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.hdr-user-name {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hdr-logout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+.hdr-logout:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.hdr-logout svg {
+  width: 19px;
+  height: 19px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ───── RESPONSIVE ───── */
+@media (max-width: 600px) {
+  .app-header-inner {
+    padding: 0 16px;
+    gap: 8px;
+  }
+  .hdr-user-name {
+    display: none;
+  }
+  .hdr-user {
+    gap: 4px;
+  }
+}

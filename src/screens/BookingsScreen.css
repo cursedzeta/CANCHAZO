@@ -1,0 +1,223 @@
+.bookings-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.bookings-new-desktop {
+  flex-shrink: 0;
+}
+
+/* EMPTY */
+.bookings-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 60px 24px;
+}
+.bookings-empty-icon {
+  font-size: 52px;
+  opacity: 0.4;
+}
+.bookings-empty-title {
+  font-size: 20px;
+  color: var(--text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.bookings-empty-sub {
+  font-size: 14px;
+  color: var(--text-muted);
+  max-width: 260px;
+  line-height: 1.5;
+}
+.bookings-empty-btn {
+  margin-top: 8px;
+}
+
+/* GRID */
+.bookings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+  gap: 20px;
+}
+
+.booking-card {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.booking-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.booking-card-img-wrap {
+  position: relative;
+  height: 140px;
+}
+.booking-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.booking-card-img-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(15,35,5,0.68) 100%);
+}
+.booking-status-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 5px 11px;
+  border-radius: 20px;
+  background: rgba(42, 168, 79, 0.92);
+  color: #fff;
+}
+.booking-card-img-label {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+}
+.bcil-name {
+  font-size: 17px;
+  color: #fff;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+.bcil-type {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.booking-card-body {
+  padding: 14px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.booking-meta {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.booking-meta-item {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.booking-card-court-name {
+  font-size: 14px;
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.booking-code {
+  font-size: 13px;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+/* ── Botón cancelar reserva ── */
+.btn-cancel-booking {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #d9534f;
+  background: transparent;
+  color: #b83230;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+  margin-top: 2px;
+}
+.btn-cancel-booking:hover {
+  background: rgba(184, 50, 48, 0.07);
+  border-color: #b83230;
+}
+.btn-cancel-booking:focus-visible {
+  outline: 3px solid #b83230;
+  outline-offset: 2px;
+}
+
+/* ── Confirmación de cancelación ── */
+.booking-cancel-confirm {
+  border-radius: 10px;
+  border: 1.5px solid #d9534f;
+  padding: 12px;
+  background: #fff5f5;
+  margin-top: 2px;
+}
+.booking-cancel-confirm-text {
+  font-size: 13px;
+  color: #b83230;
+  font-weight: 600;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.booking-cancel-confirm-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-cancel-confirm {
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: #b83230;
+  color: #fff;
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.14s;
+}
+.btn-cancel-confirm:hover {
+  background: #8e2523;
+}
+.btn-cancel-dismiss {
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1.5px solid var(--border);
+  transition: background 0.14s, border-color 0.14s;
+}
+.btn-cancel-dismiss:hover {
+  background: var(--bg-2);
+  border-color: #b0bda2;
+}
+
+@media (max-width: 520px) {
+  .bookings-new-desktop {
+    display: none;
+  }
+}

@@ -1,0 +1,92 @@
+.time-date-label {
+  font-size: 15px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  text-transform: capitalize;
+}
+
+.time-card {
+  margin-top: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  animation: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.time-legend {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.legend-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+.dot-free { background: var(--accent); }
+.dot-taken { background: var(--border); }
+
+.time-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.time-chip {
+  font-size: 15px;
+  padding: 14px 6px;
+  border-radius: 12px;
+  text-align: center;
+  transition: background 0.15s, color 0.15s, transform 0.1s, border-color 0.15s;
+  letter-spacing: 0.02em;
+}
+
+.chip-free {
+  background: #fff;
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+.chip-free:hover {
+  border-color: var(--green-dark);
+  color: var(--green-dark);
+}
+
+.chip-taken {
+  background: var(--bg-2);
+  color: #b7c0a7;
+  border: 1.5px solid transparent;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.chip-selected {
+  background: var(--green-dark) !important;
+  color: #fff !important;
+  border-color: var(--green-dark) !important;
+  transform: scale(1.04);
+}
+
+.time-continue {
+  width: 100%;
+  margin-top: 24px;
+  padding: 16px;
+  font-size: 16px;
+}
+
+@media (max-width: 520px) {
+  .time-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

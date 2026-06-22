@@ -1,0 +1,28 @@
+{
+  "name": "Complejo Canchazo",
+  "short_name": "Canchazo",
+  "description": "Reservá canchas de fútbol 5, 8 y 11 en Córdoba, Argentina. Online, rápido y sin llamadas.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef1ea",
+  "theme_color": "#2d5318",
+  "lang": "es-AR",
+  "orientation": "portrait-primary",
+  "categories": ["sports", "lifestyle"],
+  "icons": [
+    {
+      "src": "/images/aerial.jpeg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/images/night-court.jpeg",
+      "sizes": "1280x720",
+      "type": "image/jpeg",
+      "label": "Pantalla principal de Complejo Canchazo"
+    }
+  ]
+}
